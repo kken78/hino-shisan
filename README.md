@@ -33,7 +33,8 @@
 | data.js | 画面が読むデータ。`tools/build_data.py` が材料から作る。直接編集しない |
 | tools/build_data.py | 材料を検算し、data.js を作る（標準ライブラリのみ） |
 | inputs.lock.json | 材料の版（リポジトリ・commit・パス・sha256） |
-| .github/workflows/check.yml | 検算・data.js の一致・hino-portal の共通の検査 |
+| updates.tsv | ポータルのトップの「更新情報」に出す行（hino-portal DESIGN.md 2.6） |
+| .github/workflows/check.yml | 検算・data.js の一致・hino-portal の共通の検査・updates.tsv の形の検査 |
 
 ## 作り直し方
 
@@ -61,6 +62,7 @@ PLAYWRIGHT_MODULE=<playwright の index.mjs> node ../hino-portal/shared/check_mo
 - hino-town-docs の材料が変わったとき（検収や原典の誤りの記録の status の変更など）：hino-town-docs を `git pull` し、`inputs.lock.json` の各ファイルの commit（`git -C ../hino-town-docs rev-parse HEAD`）と sha256（`sha256sum <ファイル>`）を書き換えてから、`python3 tools/build_data.py` を実行する。`inputs.lock.json` と `data.js` は同じコミットで直す。
 - 次の年度の固定資産台帳が公表されたとき：hino-town-docs で新しい資料の id（`zaisei-r7-kotei` など）として取り込み、検収と財務書類との照合が済んでから、このリポジトリの `tools/build_data.py` の資料の id・年度・行の数（`DOC`・`ZDOC`・`GDOC`・`FY`・`EXPECTED_ROWS`）と `inputs.lock.json` を改める。年度の比べ方を足すときは、先に DESIGN.md に ADR を足す。
 - ページの上の「資料の時点」とフッターの日付は index.html に書いてあるので、材料を変えたら合わせて直す。
+- 次の年度の台帳を載せたときなど、見る人に関わる更新の PR では、`updates.tsv` の先頭（見出し行のすぐ下）に、date を空にして「〜を追加しました。」の形の行を足す（ポータルのトップの「更新情報」に出る。hino-portal DESIGN.md 2.6）。材料の検収の変更やデータの直しだけのときは足さない。
 - 共通の部品は hino-portal の `shared/apply.py index.html` で写し直す。
 
 ## ライセンス
