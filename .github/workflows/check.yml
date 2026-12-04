@@ -3,6 +3,7 @@
 # tools/build_data.py を実行し、作り直した data.js がコミットされたものと一致するかを確かめる。
 # 材料は hino-town-docs の1リポジトリ（固定資産台帳の資産の行の値・検収の台帳・原典の誤りの記録・財務書類の原典の文字・資料の台帳）。
 # あわせて、hino-portal の shared/ の検査（共通の部品、文字の大きさ、表記と太さ、幅 360px と 1024px での実寸）を走らせる。
+# 更新情報の行（updates.tsv）の形も、hino-portal の tools/updates.py --lint で確かめる。
 name: check
 
 on:
@@ -68,6 +69,11 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/kken78/hino-portal.git /tmp/hino-portal
           python3 /tmp/hino-portal/shared/check.py --fonts --hyoki index.html
+
+      # 更新情報の行の書き方は hino-portal DESIGN.md 2.6
+      - name: 更新情報の行（updates.tsv）の形（hino-portal の tools/updates.py --lint）
+        working-directory: hino-shisan
+        run: python3 /tmp/hino-portal/tools/updates.py --lint updates.tsv
 
       - uses: actions/setup-node@v7
         with:
