@@ -625,7 +625,7 @@ const purName = n => n === '' ? '目的別資産区分が空' : n;
     '明細の中で、目的の列の和が合計の列と合わない行があります。' + nb + '。',
     '台帳の金額の列には単位の字がありません。明細の単位は「（単位：円）」で、台帳の和と明細の額が、記録にある差を除いて1円の単位まで合います。このページで台帳の金額を円として扱うのは、このためです。'].map(x => '<li>' + x + '</li>').join('');
   $('tIssue').innerHTML = S.issues.map(x => '<div class="issue"><h4>no.' + esc(x.no) + ' ' + esc(x.kind) + '（状態 ' + esc(x.status) + '）</h4><p>' + esc(x.issue) + '</p></div>').join('');
-  $('issueLink').innerHTML = ext(TD_BLOB + 'data/struct/issues/' + S.doc + '.tsv', '原典の誤りの記録（hino-town-docs の data/struct/issues/' + esc(S.doc) + '.tsv）を GitHub で見る') + '。扱いを決めるまでは、原典の値のまま載せています。';
+  $('issueLink').innerHTML = ext(TD_BLOB + 'data/struct/issues/' + S.doc + '.tsv', '原典の誤りの記録（hino-town-docs の data/struct/issues/' + esc(S.doc) + '.tsv）を GitHub で見る') + (S.issues.every(x => x.status === '原典のまま持つ') ? '。どれも、原典の値のまま載せると決めています。' : '。扱いを決めるまでは、原典の値のまま載せています。');
 })();
 
 // 節8 データについて ---------------------------------------------------------------
