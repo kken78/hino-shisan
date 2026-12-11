@@ -10,11 +10,11 @@ hino-shisan（固定資産台帳 町の資産）の画面の設計の決定を�
 
 位置づけ
 
-- 町が公開している固定資産台帳（令和6年度末時点。hino-town-docs の資料 `zaisei-r6-kotei`）を、住民・議員・職員が見られるページにする。予算のページ（hino-budget）とは別のページとする。
+- 町が公開している固定資産台帳（令和6年度末時点。hino-town-docs の資料 `zaisei-r6-kotei`）を、住民・議員・職員が見られるページにする。予算のページ（hino-budget。2026-11-10 にリポジトリの名前を hino-zaisei に改めた。いまの hino-budget は転送用の1ページだけのリポジトリ）とは別のページとする。
 - 分野は「計画と予算」、ページの題は「固定資産台帳 町の資産」、`<title>` は「固定資産台帳 町の資産｜日野町データポータル（非公式）」。題にかっこ書きを使わない（問1）。
 - 画面の語は「財産」でなく「資産」を使う（台帳の字は「固定資産一覧表」「資産名称」。決算の「財産に関する調書」と取り違えないため）。
 - 共通の部品（見出し・分野のナビ・ページの一覧・フッター・shell.css）は hino-portal の `shared/` の正本を写し、`<!-- portal-shared:〈名前〉 start/end -->` で囲む。写したものは手で変えない（`shared/apply.py` で写し直す）。
-- 分野の中のページの一覧は、いまの正本をそのまま写す。このページはまだ一覧に載っていない。公開してよいと決まったら、hino-portal の PR（カード・README の表・siblings-plan.html）と、写している3つのリポジトリ（shiga-hino-plans、hino-plan-dashboard、hino-budget）の写し直しの PR を同じ日に出し、続けてこのページも写し直す（問13）。
+- 分野の中のページの一覧は、いまの正本をそのまま写す。このページはまだ一覧に載っていない（その後、2026-11-09 のコミット ee0d0a5 で一覧に足した。いまの index.html と hino-portal の shared/siblings-plan.html に載っている）。公開してよいと決まったら、hino-portal の PR（カード・README の表・siblings-plan.html）と、写している3つのリポジトリ（shiga-hino-plans、hino-plan-dashboard、hino-budget〔いまの hino-zaisei〕）の写し直しの PR を同じ日に出し、続けてこのページも写し直す（問13）。
 
 節（上から順。hino-portal DESIGN.md 2.2）
 
@@ -100,7 +100,7 @@ hino-shisan（固定資産台帳 町の資産）の画面の設計の決定を�
 - 類似団体・全国の値、推定の更新費用、施設ごとの良し悪しの並び（町長の答弁「施設は手段で、削減が目的ではない」に沿い、減らす根拠づくりにしない）。
 - 台帳の所有割合・地区名称・地目名称の列（kotei-shisan に無い列。§13.14）。
 - 施設ごとの見方（hino-town-docs の施設へのまとめ B ができてから、次の版で足す）、決算の審査の材料、論点ノートとのつなぎ。
-- 町のページの巡回（hino-budget の watch.py に当たるもの）。hino-town-docs の巡回が台帳の掲載ページを見ている。
+- 町のページの巡回（hino-budget〔いまの hino-zaisei〕の watch.py に当たるもの）。hino-town-docs の巡回が台帳の掲載ページを見ている。
 
 色と文字
 
